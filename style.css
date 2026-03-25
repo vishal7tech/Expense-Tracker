@@ -1,0 +1,220 @@
+:root {
+  --primary-color: #6a5d7b; /* Soft purple-gray */
+  --secondary-color: #b993d6; /* Soft lavender */
+  --accent-color: #f7f1f9; /* Light pinkish white */
+  --success-color: #88d498; /* Soft green */
+  --danger-color: #f76c6c; /* Soft red */
+  --bg-color: #fdf0f6; /* Silent pink */
+  --container-bg: #fff;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --btn-gradient: linear-gradient(135deg, #f7c8e0, #b993d6);
+  --border-radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Main Container */
+.container {
+  width: 380px;
+  background-color: var(--container-bg);
+  padding: 25px 20px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  margin-top: 30px;
+  transition: transform 0.2s ease-in-out;
+}
+
+.container:hover {
+  transform: translateY(-5px);
+}
+
+/* Heading Styling */
+h1 {
+  font-size: 28px;
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 18px;
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 10px;
+  margin: 20px 0 15px;
+  text-align: center;
+}
+
+/* Income & Expense Container */
+.inc-exp-container {
+  background: var(--accent-color);
+  box-shadow: var(--box-shadow);
+  border-radius: var(--border-radius);
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+.inc-exp-container > div {
+  flex: 1;
+  text-align: center;
+  background: #f1f5f8;
+  padding: 12px;
+  border-radius: var(--border-radius);
+  transition: all 0.3s ease;
+}
+
+.inc-exp-container > div:hover {
+  transform: translateY(-3px);
+}
+
+/* Money Styling */
+.money {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 5px 0;
+}
+
+.money-plus {
+  color: var(--success-color);
+}
+
+.money-minus {
+  color: var(--danger-color);
+}
+
+/* Form Styling */
+label {
+  display: block;
+  margin: 15px 0 5px;
+  font-weight: 500;
+  color: var(--primary-color);
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--accent-color);
+  border-radius: var(--border-radius);
+  background-color: #f9f9f9;
+  font-size: 14px;
+  margin-bottom: 15px;
+  transition: border 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 10px rgba(185, 147, 214, 0.4);
+}
+
+/* Button Styling */
+.btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--btn-gradient);
+  color: var(--primary-color);
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--box-shadow);
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #f7c8e0, #b993d6);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(185, 147, 214, 0.2);
+}
+
+/* Transaction List */
+.list {
+  list-style-type: none;
+  padding: 0;
+  margin-bottom: 30px;
+}
+
+.list li {
+  background: #f1f5f8;
+  box-shadow: var(--box-shadow);
+  color: var(--primary-color);
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: var(--border-radius);
+  transition: all 0.2s ease;
+}
+
+.list li.plus {
+  border-left: 5px solid var(--success-color);
+}
+
+.list li.minus {
+  border-left: 5px solid var(--danger-color);
+}
+
+.list li:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Delete Button */
+.delete-btn {
+  background-color: var(--danger-color);
+  border: none;
+  color: #fff;
+  padding: 5px 8px;
+  font-size: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+}
+
+.list li:hover .delete-btn {
+  opacity: 1;
+  transform: translateY(-50%) translateX(-5px);
+}
+
+.delete-btn:hover {
+  background-color: #c0392b;
+}
+
+/* Media Queries for Mobile */
+@media (max-width: 600px) {
+  .container {
+    width: 90%;
+  }
+
+  .inc-exp-container {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .inc-exp-container > div {
+    border: none;
+    padding: 10px;
+  }
+}

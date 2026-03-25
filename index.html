@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Expense Tracker</h2>
+    <div class="container">
+        <h4>Your Balance</h4>
+        <h1 id="balance">RS0.00</h1>
+        <div class="inc-exp-container">
+            <div>
+                <h4>Income</h4>
+                <p id="money-plus" class="money-plus">+RS0.00</p>
+            </div>
+            <div>
+                <h4>Expense</h4>
+                <p id="money-minus" class="money-minus">-RS0.00</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Income Section -->
+    <h3>Add Income</h3>
+    <form id="income-form">
+        <div class="form-control">
+            <label for="incomeText">Income Source</label>
+            <input type="text" id="incomeText" placeholder="Enter income source...">
+        </div>
+        <div class="form-control">
+            <label for="incomeAmount">Amount</label>
+            <input type="number" id="incomeAmount" placeholder="Enter income amount...">
+        </div>
+        <button class="btn" type="button" id="add-income-btn">Add Income</button>
+    </form>
+
+    <h3>History</h3>
+    <ul id="list" class="list"></ul>
+
+    <h3>Add New Expense</h3>
+    <form id="form">
+        <div class="form-control">
+            <label for="text">Expense Name</label>
+            <input type="text" id="text" placeholder="Enter expense name...">
+        </div>
+        <div class="form-control">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" placeholder="Enter expense amount...">
+        </div>
+        <button class="btn" type="submit">Add Expense</button>
+    </form>
+
+    <script src="script.js"></script>
+</body>
+</html>
